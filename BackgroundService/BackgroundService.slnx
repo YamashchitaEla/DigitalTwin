@@ -1,4 +1,4 @@
 <Solution>
   <Project Path="BackgroundService/BackgroundService.csproj" />
-  <Project Path="TestProject1/TestsMS.csproj" Id="03a1a0f2-e781-4383-afa5-77a051197554" />
+  <Project Path="TestsMS/TestsMS.csproj" />
 </Solution>
