@@ -13,7 +13,7 @@ body {
 
     display: grid;
     grid-template-rows: 200px 1fr;
-    gap: 20px;
+    gap: 30px;
 
     background: linear-gradient(
         47deg,
@@ -285,4 +285,5 @@ body {
     margin: auto;
     color: var(--accent);
     text-align: center;
+    font-family: "MTSWide", 'Times New Roman', Times, serif;
 }

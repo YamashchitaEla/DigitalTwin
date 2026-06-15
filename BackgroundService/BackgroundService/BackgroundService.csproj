@@ -7,10 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="MongoDB.Bson" Version="3.9.0" />
     <PackageReference Include="MongoDB.Driver" Version="3.9.0" />
-    <PackageReference Include="MQTTnet" Version="5.1.0.1559" />
-    <PackageReference Include="MQTTnet.Extensions.ManagedClient" Version="4.3.7.1207" />
-    <PackageReference Include="MQTTnet.Extensions.Rpc" Version="5.1.0.1559" />
+    <PackageReference Include="Moq" Version="4.20.72" />
+    <PackageReference Include="MQTTnet" Version="4.3.0.858" />
+    <PackageReference Include="MQTTnet.ClientLib" Version="1.0.1" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
 
