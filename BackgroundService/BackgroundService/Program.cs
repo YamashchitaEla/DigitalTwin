@@ -1,5 +1,7 @@
 using BackgroundService.Models; // Підключаємо папку з нашими моделями
-using BackgroundService.Services; // Підключаємо папку з нашими сервісами   
+using BackgroundService.Services; // Підключаємо папку з нашими сервісами
+using BackgroundService.Interfaces;
+using BackgroundService.Interfaces.Devices;
 using MongoDB.Bson;
 using MongoDB.Driver;
 using Microsoft.AspNetCore.Routing;
@@ -26,6 +28,20 @@ builder.Services.AddCors(options =>
 
 // Реєстрація SignalR для готовності використання в додатку
 builder.Services.AddSignalR();
+
+// Реєстрація сервісів і залежностей
+builder.Services.AddSingleton<ITelemetryGenerator, TelemetryGenerator>();
+builder.Services.AddSingleton<IAggregationService, AggregationService>();
+builder.Services.AddSingleton<IAlertService, AlertService>();
+builder.Services.AddSingleton<ISignalRService, SignalRService>();
+
+// Пристрійні сервіси
+builder.Services.AddSingleton<IMotorService, BackgroundService.Services.Devices.MotorService>();
+builder.Services.AddSingleton<IPumpService, BackgroundService.Services.Devices.PumpService>();
+builder.Services.AddSingleton<IInverterService, BackgroundService.Services.Devices.InverterService>();
+builder.Services.AddSingleton<IBessService, BackgroundService.Services.Devices.BessService>();
+builder.Services.AddSingleton<ITransformerService, BackgroundService.Services.Devices.TransformerService>();
+builder.Services.AddSingleton<IOperatingHoursService, OperatingHoursService>();
 
 // Реєстрація симулятора телеметрії
 builder.Services.AddHostedService<TelemetrySimulatorService>();

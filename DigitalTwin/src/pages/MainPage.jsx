@@ -27,41 +27,48 @@ export default function MainPage({ connection }) {
 
     // МЕТРИКИ КОЖНОГО ПРИСТРОЮ ЗА ТИПОМ ПРИСТРОЮ
     const extractMetrics = (device) => {
+        const m = device.metrics ?? {};
+
         switch (device.type) {
             case 'motor':
                 return {
-                    temperature: device.temperature,
-                    vibration: device.vibration,
-                    rpm: device.rpm,
-                    current: device.current,
+                    temperature: m.temperature,
+                    vibration: m.vibration,
+                    rpm: m.rpm,
+                    current: m.current,
                 };
+
             case 'pump':
                 return {
-                    flow_rate: device.flowRate,
-                    inlet_pressure: device.inletPressure,
-                    outlet_pressure: device.outletPressure,
-                    cavitation_index: device.cavitationIndex,
+                    flow_rate: m.flowRate,
+                    inlet_pressure: m.inletPressure,
+                    outlet_pressure: m.outletPressure,
+                    cavitation_index: m.cavitationIndex,
                 };
+
             case 'inverter':
                 return {
-                    voltage_dc: device.voltageDc,
-                    power_ac: device.powerAc,
-                    current_dc: device.currentDc,
-                    temperature: device.temperature,
+                    voltage_dc: m.voltageDc,
+                    power_ac: m.powerAc,
+                    current_dc: m.currentDc,
+                    temperature: m.temperature,
                 };
+
             case 'bess':
                 return {
-                    soc: device.soc,
-                    voltage: device.bessVoltage,
-                    current: device.bessCurrent,
-                    temperature: device.temperature,
+                    soc: m.soc,
+                    voltage: m.voltage,
+                    current: m.current,
+                    temperature: m.temperature,
                 };
+
             case 'transformer':
                 return {
-                    oil_temperature: device.oilTemperature,
-                    vibration: device.vibration,
-                    load_percentage: device.loadPercentage,
+                    oil_temperature: m.oilTemperature,
+                    vibration: m.vibration,
+                    load_percentage: m.loadPercentage,
                 };
+
             default:
                 return {};
         }
@@ -193,10 +200,13 @@ export default function MainPage({ connection }) {
 
         // ТЕЛЕМЕТРІЯ
         const handleTelemetry = (payload) => {
-            console.log(payload);
+            //console.log("RAW payload:", payload);
+
+            const devices = payload.devices ?? [payload];
+
             const timeLabel = new Date().toLocaleTimeString();
-            payload.devices.forEach(device => {
-                // Заповнюємо точки замінюючи нові дані
+
+            devices.forEach(device => {
                 chartDataRef.current[device.deviceId] = [
                     ...(chartDataRef.current[device.deviceId] || []),
                     {
@@ -206,16 +216,17 @@ export default function MainPage({ connection }) {
                 ].slice(-20);
             });
 
-
             setDevices(prev => {
                 const next = { ...prev };
-                payload.devices.forEach(device => {
+
+                devices.forEach(device => {
                     next[device.deviceId] = {
                         ...next[device.deviceId],
                         metrics: extractMetrics(device),
                         lastSeen: timeLabel
                     };
                 });
+
                 return next;
             });
 
